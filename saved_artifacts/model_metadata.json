@@ -1,0 +1,93 @@
+{
+  "feature_columns": [
+    "Region",
+    "Crop_Type",
+    "Season",
+    "Farm_Area_ha",
+    "Soil_Type",
+    "Nitrogen_kg_ha",
+    "Phosphorus_kg_ha",
+    "Potassium_kg_ha",
+    "Soil_pH",
+    "Organic_Matter_pct",
+    "Rainfall_mm",
+    "Avg_Temperature_C",
+    "Humidity_pct",
+    "Sunlight_Hours",
+    "Soil_Moisture_pct",
+    "Irrigation_Type",
+    "Irrigation_Water_mm",
+    "Fertiliser_kg_ha",
+    "Pesticide_kg_ha",
+    "Pest_Severity",
+    "Disease_Severity",
+    "Heat_Stress_Days",
+    "Dry_Spell_Days",
+    "Previous_Yield_t_ha",
+    "Seed_Quality_Score",
+    "Farming_Practice"
+  ],
+  "numeric_features": [
+    "Farm_Area_ha",
+    "Nitrogen_kg_ha",
+    "Phosphorus_kg_ha",
+    "Potassium_kg_ha",
+    "Soil_pH",
+    "Organic_Matter_pct",
+    "Rainfall_mm",
+    "Avg_Temperature_C",
+    "Humidity_pct",
+    "Sunlight_Hours",
+    "Soil_Moisture_pct",
+    "Irrigation_Water_mm",
+    "Fertiliser_kg_ha",
+    "Pesticide_kg_ha",
+    "Pest_Severity",
+    "Disease_Severity",
+    "Heat_Stress_Days",
+    "Dry_Spell_Days",
+    "Previous_Yield_t_ha",
+    "Seed_Quality_Score"
+  ],
+  "categorical_features": [
+    "Region",
+    "Crop_Type",
+    "Season",
+    "Soil_Type",
+    "Irrigation_Type",
+    "Farming_Practice"
+  ],
+  "binary_risk_threshold": 0.185,
+  "productivity_class_names": [
+    "Low",
+    "Moderate",
+    "High"
+  ],
+  "crop_thresholds_train_2020_2023": {
+    "Maize": {
+      "P15_Risk_Cutoff": 3.1236,
+      "P25_Low_Cutoff": 3.6545,
+      "P75_High_Cutoff": 5.4738
+    },
+    "Millet": {
+      "P15_Risk_Cutoff": 0.5925,
+      "P25_Low_Cutoff": 0.9918,
+      "P75_High_Cutoff": 2.409
+    },
+    "Rice": {
+      "P15_Risk_Cutoff": 2.8854,
+      "P25_Low_Cutoff": 3.4072,
+      "P75_High_Cutoff": 5.009
+    },
+    "Soybean": {
+      "P15_Risk_Cutoff": 1.1116,
+      "P25_Low_Cutoff": 1.5205,
+      "P75_High_Cutoff": 2.9485
+    },
+    "Wheat": {
+      "P15_Risk_Cutoff": 1.5671,
+      "P25_Low_Cutoff": 1.9735,
+      "P75_High_Cutoff": 3.5425
+    }
+  }
+}

@@ -1,0 +1,15 @@
+Exp_ID,Factor,Configuration,Params,Epochs,Train_RMSE,Val_RMSE,Val_MAE,Val_R2,Train_Time_s,Observation
+E01,Baseline,32-16 | ReLU | He | Adam 0.001 | Scaled | B64 | None,1953,15,0.7898,0.8709,0.6957,0.7108,4.79,Balanced baseline outperforming linear regression
+E02,Architecture,8 | ReLU | He | Adam 0.001 | Scaled | B64,361,15,0.9335,0.9685,0.775,0.6424,4.73,Underfits nonlinear interactions due to narrow capacity
+E03,Architecture,64-32-16 | ReLU | He | Adam 0.001 | Scaled | B64,5441,15,0.6639,0.8407,0.6706,0.7305,4.99,Richer capacity improves validation RMSE over baseline
+E04,Activation/Init,32-16 | Sigmoid | Glorot | Adam 0.001,1953,15,0.995,1.0187,0.7985,0.6044,4.49,Slower 15-epoch convergence due to sigmoid gradient attenuation
+E05,Activation/Init,32-16 | ReLU | Zeros | Adam 0.001,1953,15,2.6996,2.6909,2.2227,-1.7607,4.5,Severe failure: symmetry persists and 100% ReLU units stay dead
+E06,Activation/Init,32-16 | ReLU | Glorot | Adam 0.001,1953,15,0.794,0.8423,0.6743,0.7295,4.4,Slightly lower early RMSE than He init on this shallow depth
+E07,Optimizer/LR,32-16 | ReLU | He | Adam 0.1,1953,15,0.6548,0.7826,0.6167,0.7665,4.46,Fast early drop but kills 31% of ReLU units via large steps
+E08,Optimizer/LR,32-16 | ReLU | He | SGD 0.001,1953,15,1.163,1.169,0.9415,0.479,3.91,Severe underfitting: step size too small for plain SGD in 15 epochs
+E09,Optimizer/LR,32-16 | ReLU | He | SGD 0.1,1953,15,0.6399,0.7785,0.6238,0.7689,3.98,Strong convergence once learning rate is properly scaled for SGD
+E10,Scaling/Batch,32-16 | ReLU | He | Adam 0.001 | Unscaled | B64,1953,15,3.6892,3.8114,2.9956,-4.5383,4.59,Catastrophic divergence from mismatched raw feature scales
+E11,Scaling/Batch,32-16 | ReLU | He | Adam 0.001 | Scaled | B32,1953,15,0.7045,0.8198,0.6455,0.7437,6.6,More gradient updates per epoch improves RMSE at slight time cost
+E12,Regularisation,32-16 | ReLU | He | Adam 0.001 | L2=0.001,1953,15,0.7855,0.8667,0.6903,0.7136,4.94,Mild weight decay improves generalization over unregularized baseline
+E13,Regularisation,32-16 | ReLU | He | Adam 0.001 | Dropout=0.15,1953,15,0.9436,0.9676,0.7751,0.6431,5.25,Dropout slows 15-epoch convergence on compact 32-16 topology
+E14,Regularisation,32-16 | ReLU | He | Adam 0.001 | L2=0.001 + Drop=0.15,1953,15,0.942,0.9667,0.774,0.6437,5.49,Combined penalty too restrictive for short 15-epoch screening
